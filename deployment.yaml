@@ -1,0 +1,62 @@
+# Deployment configuration for Tech Trends Dashboard
+name: "tech-trends-ingestion"
+version: "1.0.0"
+tags: ["ingestion", "etl", "data-pipeline"]
+description: "Deployment for ingesting and processing tech trends data"
+
+# Flow configuration
+flow_name: "ingest-reddit-data"
+entrypoint: "flows/data_ingestion.py:ingest_reddit_flow"
+
+# Schedule (runs every 6 hours)
+schedule:
+  interval: 21600  # seconds
+
+# Default parameters
+parameters:
+  subreddits: ["artificial", "MachineLearning", "datascience", "Futurology"]
+  limit: 50
+  output_path: "data/processed/tech_trends_data.json"
+
+# Infrastructure
+work_pool:
+  name: "default-agent-pool"
+  work_queue_name: "default"
+
+# Storage
+storage:
+  type: "local"
+  path: "${PWD}"
+  pull_interval: 300  # Check for updates every 5 minutes
+
+# Runtime environment
+env:
+  PYTHONPATH: "${PWD}"
+  PREFECT_LOGGING_LEVEL: "INFO"
+
+# Resource requirements
+resources:
+  cpu: 1
+  memory: 2048  # MB
+
+# Retry configuration
+retries: 3
+retry_delay_seconds: 60
+
+# Notifications
+notifications:
+  - type: "webhook"
+    state: "Failed"
+    webhook: "${SLACK_WEBHOOK_URL}"
+    message: "❌ Tech Trends data ingestion failed!"
+
+# Tags for organization
+tags:
+  - "production"
+  - "data-ingestion"
+  - "tech-trends"
+
+# Metadata
+metadata:
+  owner: "data-engineering-team"
+  environment: "production"

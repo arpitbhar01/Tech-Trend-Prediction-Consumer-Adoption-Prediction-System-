@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tech-trends"
+version = "0.1.0"
+description = "AI-Powered Tech Trends & Consumer Adoption Prediction System"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "isort>=5.0.0",
+    "mypy>=0.910",
+    "pylint>=2.12.0",
+]
+
+[project.scripts]
+tech-trends-api = "src.main:run_app"
+tech-trends-worker = "src.services.scheduler:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["src/*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+include = '\.pyi?$'
